@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0c1119" />
+    <title>집구석 천체망원경 · 허블 사진과 영상으로 떠나는 우주 여행</title>
+    <meta
+      name="description"
+      content="창조의 기둥과 거품성운, 유령은하 M74, 웨스터룬드 2를 허블 사진과 영상으로 탐험하세요. 천체마다 관찰할 곳을 확대해 보고 연구 결과를 한국어로 읽을 수 있습니다."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 42 42%22%3E%3Crect width=%2242%22 height=%2242%22 rx=%229%22 fill=%22%230c1119%22/%3E%3Cg fill=%22none%22 stroke=%22%23b1efd9%22 stroke-width=%222%22 transform=%22rotate(-34 21 21)%22%3E%3Ccircle cx=%2221%22 cy=%2221%22 r=%2212%22/%3E%3Cellipse cx=%2221%22 cy=%2221%22 rx=%2221%22 ry=%225%22/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="gallery.css" />
+  </head>
+  <body class="photo-page">
+    <a class="skip" href="#observation-notes">관찰 해설로 건너뛰기</a>
+    <header class="gallery-bar"></header>
+    <main
+      class="media-view observatory"
+      id="observatory"
+      aria-labelledby="object-name"
+    >
+      <header class="view-heading">
+        <h1 id="object-name"></h1>
+        <p class="meta">
+          <span class="kind" id="object-kind"></span
+          ><span id="object-subtitle"></span>
+        </p>
+        <div class="view-actions">
+          <a id="watch-film" class="action primary" href="film.html"
+            ><i data-icon="play"></i>영상 보기 <span class="duration"></span
+          ></a>
+          <button
+            class="action"
+            id="fullscreen-toggle"
+            aria-controls="observatory"
+            aria-expanded="false"
+            disabled
+          >
+            <i data-icon="expand"></i
+            ><span id="fullscreen-label">전체화면</span>
+          </button>
+        </div>
+      </header>
+      <figure class="board">
+        <div class="stage">
+          <div
+            id="viewport"
+            class="viewport"
+            tabindex="0"
+            role="region"
+            aria-label="사진 확대 관찰 화면"
+            aria-describedby="viewer-help"
+          >
+            <p class="message" id="image-status" role="status">
+              허블 사진을 불러오는 중입니다.
+            </p>
+          </div>
+          <div id="full-note" aria-live="polite"></div>
+          <div class="photo-tools">
+            <button
+              id="toggle-pins"
+              aria-pressed="true"
+              aria-label="관찰 지점 표시"
+              title="관찰 지점 숨기기"
+              disabled
+            >
+              <i data-icon="eye"></i><span>관찰 지점</span>
+            </button>
+            <div class="toolbar" role="group" aria-label="사진 배율 조절">
+              <button id="zoom-out" aria-label="축소" title="축소 (−)" disabled>
+                <i data-icon="minus"></i>
+              </button>
+              <output id="zoom-level" aria-label="전체 보기 기준 배율"
+                >1.0×</output
+              >
+              <button id="zoom-in" aria-label="확대" title="확대 (+)" disabled>
+                <i data-icon="plus"></i>
+              </button>
+              <button id="reset" title="사진 전체 보기 (0)" disabled>
+                <i data-icon="fit"></i>전체 보기
+              </button>
+            </div>
+          </div>
+        </div>
+        <figcaption class="credit photo-credit">
+          <span id="photo-credit"></span>
+          <span class="rights"
+            ><a id="original-photo" target="_blank" rel="noopener noreferrer"
+              >원본 사진 ↗</a
+            >
+            ·
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >CC BY 4.0</a
+            >
+            · 관찰 지점 추가</span
+          >
+        </figcaption>
+      </figure>
+      <aside
+        class="side-content"
+        id="observation-notes"
+        tabindex="-1"
+        aria-label="관찰 지점과 연구 근거"
+      >
+        <article
+          class="note"
+          id="note"
+          aria-live="polite"
+          aria-atomic="true"
+        ></article>
+        <nav class="places" aria-label="관찰 지점 선택"></nav>
+        <section id="model-context" hidden>
+          <a class="model-link" href="model.html"
+            ><i data-icon="cube"></i>입체 모형 돌려보기<i data-icon="arrow"></i
+          ></a>
+        </section>
+        <section class="research">
+          <h2><i data-icon="book"></i>연구로 더 보기</h2>
+          <h3 id="research-question"></h3>
+          <p id="finding"></p>
+          <div class="reference-links" id="papers"></div>
+        </section>
+        <details class="observations">
+          <summary>사진 출처와 관측 정보</summary>
+          <div id="reading-list" class="reference-links"></div>
+          <div id="observers"></div>
+          <p>
+            사진 위 숫자는 해설을 위한 표시입니다. ‘관찰 지점’을 누르면 숫자를
+            숨길 수 있습니다.
+          </p>
+        </details>
+        <details class="usage">
+          <summary>사진 조작법</summary>
+          <p id="viewer-help">
+            사진의 숫자나 관찰 목록을 누르면 해당 부분이 커집니다. +와 −로
+            배율을 조절하고 확대한 사진은 끌어서 이동하세요. ‘전체 보기’를
+            누르면 사진 전체와 처음 해설이 나옵니다.
+          </p>
+          <p>
+            사진을 선택한 뒤 마우스 휠이나 +와 − 키로 확대·축소하고, 방향키로
+            이동할 수 있습니다. 0 키는 전체 보기, Esc 키는 전체화면 종료입니다.
+          </p>
+          <div class="pan-tools" role="group" aria-label="확대한 사진 이동">
+            <button data-pan="left" aria-label="사진 왼쪽 보기" disabled>
+              ←
+            </button>
+            <button data-pan="up" aria-label="사진 위쪽 보기" disabled>
+              ↑
+            </button>
+            <button data-pan="down" aria-label="사진 아래쪽 보기" disabled>
+              ↓
+            </button>
+            <button data-pan="right" aria-label="사진 오른쪽 보기" disabled>
+              →
+            </button>
+          </div>
+        </details>
+        <a class="next-object"
+          ><span><small></small><strong></strong></span><i data-icon="arrow"></i
+        ></a>
+        <p id="compare"></p>
+      </aside>
+    </main>
+    <script src="objects.js"></script>
+    <script>
+      "use strict";
+      const byId = (id) => document.getElementById(id);
+      const viewport = byId("viewport"),
+        photo = document.createElement("img"),
+        note = byId("note"),
+        zoomIn = byId("zoom-in"),
+        zoomOut = byId("zoom-out"),
+        reset = byId("reset"),
+        output = byId("zoom-level"),
+        observatory = byId("observatory"),
+        fullscreenToggle = byId("fullscreen-toggle"),
+        pinToggle = byId("toggle-pins"),
+        panel = byId("observation-notes"),
+        filmLink = byId("watch-film"),
+        points = currentObject.points;
+      const compact = window.matchMedia(
+        "(max-width: 880px) and (min-height: 521px), (max-width: 639px)",
+      );
+      showHeader("index.html");
+      showNext("index.html");
+      document.title = currentObject.name + " · 집구석 천체망원경";
+      byId("object-name").textContent = currentObject.name;
+      byId("object-kind").textContent = currentObject.group;
+      byId("object-subtitle").textContent = currentObject.subtitle;
+      filmLink.href = objectPage("film.html");
+      filmLink.querySelector(".duration").textContent = clockLabel(
+        currentObject.film.seconds,
+      );
+      byId("original-photo").href = currentObject.photoPage;
+      byId("model-context").hidden = currentKey !== "pillars";
+      byId("research-question").textContent = currentObject.question;
+      byId("finding").textContent = currentObject.finding;
+      byId("papers").append(
+        externalLink(
+          currentObject.citation + " · 공개 논문 ↗",
+          currentObject.paper,
+        ),
+      );
+      byId("compare").textContent = currentObject.compare;
+      viewport.setAttribute(
+        "aria-label",
+        currentObject.name + " 확대 관찰 화면",
+      );
+      photo.id = "photo";
+      photo.alt = currentObject.alt;
+      photo.draggable = false;
+      photo.fetchPriority = "high";
+      viewport.prepend(photo);
+      writeCredit(byId("photo-credit"), currentObject.credit);
+      for (const names of currentObject.observers || []) {
+        const p = document.createElement("p");
+        p.textContent = names;
+        byId("observers").append(p);
+      }
+      for (const [label, url] of [
+        ["ESA/Hubble · 사진 해설", currentObject.overview],
+        ["ESA/Hubble · 관측 정보", currentObject.photoPage],
+        ...(currentObject.further || []),
+      ]) {
+        byId("reading-list").append(externalLink(label + " ↗", url));
+      }
+      for (const [index, point] of points.entries()) {
+        const pin = document.createElement("button");
+        pin.className = "pin";
+        pin.hidden = true;
+        pin.dataset.point = index;
+        pin.setAttribute(
+          "aria-label",
+          "관찰 지점 " + (index + 1) + " · " + point.title,
+        );
+        pin.title = point.title;
+        const numeral = document.createElement("span");
+        numeral.textContent = index + 1;
+        pin.append(numeral);
+        viewport.append(pin);
+        const choice = document.createElement("button");
+        choice.className = "place";
+        choice.disabled = true;
+        choice.dataset.point = index;
+        const thumb = document.createElement("span");
+        thumb.className = "thumbnail";
+        thumb.style.backgroundImage = "url(" + currentObject.photo + ")";
+        thumb.style.backgroundPosition =
+          point.x * 100 + "% " + point.y * 100 + "%";
+        const label = document.createElement("span");
+        label.textContent = point.title;
+        const n = numeral.cloneNode(true);
+        n.className = "number";
+        choice.append(thumb, n, label);
+        choice.insertAdjacentHTML("beforeend", icon("right"));
+        document.querySelector(".places").append(choice);
+      }
+      let ready = false,
+        scale = 1,
+        fitScale = 1,
+        offsetX = 0,
+        offsetY = 0,
+        selected = -1,
+        pinsVisible = true,
+        initialView = true,
+        viewWidth = 0,
+        viewHeight = 0,
+        immersiveState = null,
+        nativeFullscreen = false;
+      const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+      function constrain() {
+        const w = photo.naturalWidth * scale,
+          h = photo.naturalHeight * scale;
+        offsetX =
+          w <= viewport.clientWidth
+            ? (viewport.clientWidth - w) / 2
+            : clamp(offsetX, viewport.clientWidth - w, 0);
+        offsetY =
+          h <= viewport.clientHeight
+            ? (viewport.clientHeight - h) / 2
+            : clamp(offsetY, viewport.clientHeight - h, 0);
+      }
+
+      const pins = [...viewport.querySelectorAll(".pin")];
+      let motionTimer;
+      function cancelMotion() {
+        clearTimeout(motionTimer);
+        viewport.classList.remove("settling");
+      }
+      function startMotion() {
+        viewport.classList.add("settling");
+        clearTimeout(motionTimer);
+        motionTimer = setTimeout(cancelMotion, 350);
+      }
+      function render() {
+        if (!ready) return;
+        constrain();
+        photo.style.transform =
+          "translate(" + offsetX + "px," + offsetY + "px) scale(" + scale + ")";
+        pins.forEach((pin, i) => {
+          const x = offsetX + points[i].x * photo.naturalWidth * scale;
+          const y = offsetY + points[i].y * photo.naturalHeight * scale;
+          const left = (i === 2 && x > 56) || x > viewWidth - 56;
+          const dx = left ? -34 : 34;
+          pin.style.left = x + dx + "px";
+          pin.style.top = y + "px";
+          pin.classList.toggle("on-left", left);
+          pin.hidden =
+            !pinsVisible ||
+            x + dx < 22 ||
+            x + dx > viewWidth - 22 ||
+            y < 23 ||
+            y > viewHeight - 24;
+        });
+        const ratio = scale / fitScale;
+        viewport.classList.toggle("pannable", ratio > 1.001);
+        output.value = ratio.toFixed(1) + "×";
+        zoomIn.disabled = ratio >= 5.999;
+        zoomOut.disabled = ratio <= 1.001;
+        for (const button of document.querySelectorAll("[data-pan]"))
+          button.disabled = ratio <= 1.001;
+      }
+      function fitOpening() {
+        const w = viewport.clientWidth,
+          h = viewport.clientHeight;
+        const cover = Math.max(w / photo.naturalWidth, h / photo.naturalHeight);
+        const contain = Math.min(
+          w / photo.naturalWidth,
+          h / photo.naturalHeight,
+        );
+        const zoom =
+          compact.matches || immersiveState
+            ? 1
+            : Math.min(1.45, cover / contain);
+        const y = currentKey === "pillars" ? 0.5 - 0.28 * (1 - 1 / zoom) : 0.5;
+        restoreFrame({ zoom, x: 0.5, y });
+      }
+      function fit() {
+        if (!ready) return;
+        initialView = false;
+        startMotion();
+        restoreFrame({ x: 0.5, y: 0.5, zoom: 1 });
+        selectNote(-1);
+        if (immersiveState) immersiveState.frame = currentFrame();
+        else if (!compact.matches) panel.scrollTop = 0;
+      }
+      function currentFrame() {
+        return {
+          zoom: scale / fitScale,
+          x: (viewWidth / 2 - offsetX) / (photo.naturalWidth * scale),
+          y: (viewHeight / 2 - offsetY) / (photo.naturalHeight * scale),
+        };
+      }
+      function restoreFrame(frame) {
+        viewWidth = viewport.clientWidth;
+        viewHeight = viewport.clientHeight;
+        fitScale = Math.min(
+          viewWidth / photo.naturalWidth,
+          viewHeight / photo.naturalHeight,
+        );
+        scale = fitScale * frame.zoom;
+        offsetX = viewWidth / 2 - frame.x * photo.naturalWidth * scale;
+        offsetY = viewHeight / 2 - frame.y * photo.naturalHeight * scale;
+        render();
+      }
+      function leaveImmersive() {
+        if (!immersiveState) return;
+        const saved = immersiveState;
+        immersiveState = null;
+        nativeFullscreen = false;
+        observatory.classList.remove("immersive");
+        observatory.removeAttribute("role");
+        observatory.removeAttribute("aria-modal");
+        observatory.removeAttribute("aria-label");
+        observatory.setAttribute("aria-labelledby", "object-name");
+        viewport.setAttribute("aria-describedby", "viewer-help");
+        document.getElementById("fullscreen-label").textContent = "전체화면";
+        fullscreenToggle.setAttribute("aria-expanded", "false");
+        for (const [element, wasInert] of saved.background)
+          element.inert = wasInert;
+        document.body.style.cssText = saved.bodyStyle;
+        document.documentElement.style.overflow = saved.rootOverflow;
+        restoreFrame(saved.frame);
+        if (initialView) fitOpening();
+        window.scrollTo(saved.scrollX, saved.scrollY);
+        saved.focus.focus({ preventScroll: true });
+      }
+      async function exitImmersive() {
+        if (document.fullscreenElement === observatory) {
+          try {
+            await document.exitFullscreen();
+          } catch {
+            // Keep the exit control available if the browser rejects this request.
+            fullscreenToggle.focus({ preventScroll: true });
+            return;
+          }
+        }
+        leaveImmersive();
+      }
+      async function enterImmersive() {
+        if (!ready || immersiveState) return;
+        const background = [];
+        for (
+          let child = observatory;
+          child !== document.body;
+          child = child.parentElement
+        ) {
+          for (const sibling of child.parentElement.children) {
+            if (sibling !== child && sibling instanceof HTMLElement) {
+              background.push([sibling, sibling.inert]);
+              sibling.inert = true;
+            }
+          }
+        }
+        const saved = {
+          frame: currentFrame(),
+          focus: document.activeElement,
+          scrollX: window.scrollX,
+          scrollY: window.scrollY,
+          bodyStyle: document.body.style.cssText,
+          rootOverflow: document.documentElement.style.overflow,
+          background,
+        };
+        immersiveState = saved;
+        Object.assign(document.body.style, {
+          position: "fixed",
+          top: `${-saved.scrollY}px`,
+          left: `${-saved.scrollX}px`,
+          width: "100%",
+          overflow: "hidden",
+        });
+        document.documentElement.style.overflow = "hidden";
+        observatory.classList.add("immersive");
+        observatory.setAttribute("role", "dialog");
+        observatory.setAttribute("aria-modal", "true");
+        observatory.removeAttribute("aria-labelledby");
+        observatory.setAttribute(
+          "aria-label",
+          currentObject.name + " 전체화면",
+        );
+        viewport.removeAttribute("aria-describedby");
+        document.getElementById("fullscreen-label").textContent =
+          "전체화면 종료";
+        fullscreenToggle.setAttribute("aria-expanded", "true");
+        restoreFrame(initialView ? { x: 0.5, y: 0.5, zoom: 1 } : saved.frame);
+        fullscreenToggle.focus({ preventScroll: true });
+        if (observatory.requestFullscreen) {
+          try {
+            await observatory.requestFullscreen();
+          } catch {
+            // The viewport overlay remains usable when native fullscreen is unavailable.
+          }
+        }
+      }
+      fullscreenToggle.addEventListener("click", () => {
+        if (immersiveState) void exitImmersive();
+        else void enterImmersive();
+      });
+      document.addEventListener("fullscreenchange", () => {
+        if (document.fullscreenElement === observatory) {
+          if (!immersiveState) {
+            void document.exitFullscreen().catch(() => {});
+            return;
+          }
+          nativeFullscreen = true;
+        } else if (nativeFullscreen) leaveImmersive();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (!immersiveState) return;
+        if (event.key === "Escape") {
+          event.preventDefault();
+          void exitImmersive();
+        } else if (event.key === "Tab") {
+          const focusable = [
+            ...observatory.querySelectorAll(
+              "button:not(:disabled), a[href], [tabindex='0']",
+            ),
+          ].filter(
+            (element) => element.getClientRects().length > 0 && !element.hidden,
+          );
+          const first = focusable[0],
+            last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+      function zoom(
+        factor,
+        anchor = { x: viewport.clientWidth / 2, y: viewport.clientHeight / 2 },
+      ) {
+        if (!ready) return;
+        initialView = false;
+        cancelMotion();
+        const next = clamp(scale * factor, fitScale, fitScale * 6),
+          ratio = next / scale;
+        offsetX = anchor.x - (anchor.x - offsetX) * ratio;
+        offsetY = anchor.y - (anchor.y - offsetY) * ratio;
+        scale = next;
+        render();
+      }
+
+      function pointFromURL() {
+        const match = location.hash.match(/^#point-([1-9])$/);
+        if (!match || Number(match[1]) > points.length) return -1;
+        return Number(match[1]) - 1;
+      }
+      function selectNote(index) {
+        selected = index;
+        for (const control of document.querySelectorAll("[data-point]"))
+          control.setAttribute(
+            "aria-pressed",
+            String(Number(control.dataset.point) === index),
+          );
+        const point = points[index];
+        const title = document.createElement("h2"),
+          copy = document.createElement("p");
+        title.textContent = point?.title || currentObject.introTitle;
+        copy.textContent = point?.body || currentObject.intro;
+        note.replaceChildren(title, copy);
+        if (point) {
+          const n = document.createElement("span");
+          n.className = "number";
+          n.textContent = index + 1;
+          title.prepend(n);
+          note.append(externalLink(point.source + " ↗", point.url));
+        }
+        byId("full-note").textContent = point
+          ? String(index + 1) + " · " + point.title
+          : "";
+        const hash = point ? "#point-" + (index + 1) : "";
+        filmLink.href = objectPage("film.html") + hash;
+        byId("model-context").querySelector("a").href = "model.html" + hash;
+        if (
+          location.hash !== hash &&
+          (hash || location.hash.startsWith("#point-"))
+        ) {
+          history.replaceState(
+            null,
+            "",
+            location.pathname + location.search + hash,
+          );
+        }
+      }
+      function focusPoint(index, move = true) {
+        if (!ready || !points[index]) return;
+        const point = points[index];
+        initialView = false;
+        if (move) startMotion();
+        restoreFrame({ x: point.x, y: point.y, zoom: point.zoom });
+        selectNote(index);
+        if (immersiveState) {
+          immersiveState.frame = currentFrame();
+          return;
+        }
+        if (!compact.matches) panel.scrollTop = 0;
+        else if (move) {
+          const stage = viewport.getBoundingClientRect();
+          const end = note.getBoundingClientRect().bottom;
+          const lift = Math.min(
+            stage.top + stage.height * 0.4,
+            end - window.innerHeight + 16,
+          );
+          if (stage.top < 0 || lift > 0)
+            window.scrollBy({ top: lift, behavior: "instant" });
+        }
+      }
+      for (const button of document.querySelectorAll("[data-point]")) {
+        button.addEventListener("click", () =>
+          focusPoint(Number(button.dataset.point)),
+        );
+      }
+      pinToggle.addEventListener("click", () => {
+        pinsVisible = !pinsVisible;
+        pinToggle.setAttribute("aria-pressed", String(pinsVisible));
+        pinToggle.title = pinsVisible ? "관찰 지점 숨기기" : "관찰 지점 표시";
+        pinToggle.querySelector("svg").outerHTML = icon(
+          pinsVisible ? "eye" : "eyeOff",
+        );
+        render();
+      });
+      zoomIn.addEventListener("click", () => zoom(1.3));
+      zoomOut.addEventListener("click", () => zoom(1 / 1.3));
+      reset.addEventListener("click", fit);
+      const moves = {
+        left: [60, 0],
+        right: [-60, 0],
+        up: [0, 60],
+        down: [0, -60],
+      };
+      function pan(direction) {
+        const [x, y] = moves[direction];
+        if (scale <= fitScale) return;
+        initialView = false;
+        cancelMotion();
+        offsetX += x;
+        offsetY += y;
+        render();
+      }
+      document
+        .querySelectorAll("[data-pan]")
+        .forEach((button) =>
+          button.addEventListener("click", () => pan(button.dataset.pan)),
+        );
+      viewport.addEventListener("keydown", (event) => {
+        if (event.target !== viewport) return;
+        const actions = {
+          "+": () => zoom(1.3),
+          "=": () => zoom(1.3),
+          "-": () => zoom(1 / 1.3),
+          0: fit,
+          ArrowLeft: () => pan("left"),
+          ArrowRight: () => pan("right"),
+          ArrowUp: () => pan("up"),
+          ArrowDown: () => pan("down"),
+        };
+        if (
+          Object.hasOwn(actions, event.key) &&
+          !event.ctrlKey &&
+          !event.metaKey
+        ) {
+          event.preventDefault();
+          actions[event.key]();
+        }
+      });
+      viewport.addEventListener(
+        "wheel",
+        (event) => {
+          if (document.activeElement !== viewport || event.ctrlKey) return;
+          event.preventDefault();
+          const box = viewport.getBoundingClientRect();
+          zoom(Math.exp(-event.deltaY * 0.0015), {
+            x: event.clientX - box.left,
+            y: event.clientY - box.top,
+          });
+        },
+        { passive: false },
+      );
+
+      const pointers = new Map();
+      function midpoint() {
+        const [a, b] = pointers.values();
+        const box = viewport.getBoundingClientRect();
+        return {
+          x: (a.x + b.x) / 2 - box.left,
+          y: (a.y + b.y) / 2 - box.top,
+          distance: Math.hypot(a.x - b.x, a.y - b.y),
+        };
+      }
+      viewport.addEventListener("pointerdown", (event) => {
+        if (
+          !ready ||
+          event.button !== 0 ||
+          event.target.closest("button") ||
+          pointers.size >= 2
+        )
+          return;
+        cancelMotion();
+        if (event.pointerType !== "touch")
+          viewport.focus({ preventScroll: true });
+        pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        viewport.setPointerCapture(event.pointerId);
+        viewport.classList.add("dragging");
+      });
+      viewport.addEventListener("pointermove", (event) => {
+        const p = pointers.get(event.pointerId);
+        if (!p) return;
+        const before = pointers.size === 2 ? midpoint() : null;
+        const dx = event.clientX - p.x,
+          dy = event.clientY - p.y;
+        p.x = event.clientX;
+        p.y = event.clientY;
+        if (before) {
+          const now = midpoint();
+          if (before.distance > 0) zoom(now.distance / before.distance, before);
+          offsetX += now.x - before.x;
+          offsetY += now.y - before.y;
+        } else {
+          if (scale <= fitScale) return;
+          initialView = false;
+          offsetX += dx;
+          offsetY += dy;
+        }
+        render();
+      });
+      function endDrag(event) {
+        pointers.delete(event.pointerId);
+        if (!pointers.size) viewport.classList.remove("dragging");
+      }
+      for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
+        viewport.addEventListener(type, endDrag);
+      function loaded() {
+        if (ready || !photo.naturalWidth) return;
+        ready = true;
+        observatory.style.setProperty(
+          "--photo-ratio",
+          photo.naturalWidth + "/" + photo.naturalHeight,
+        );
+        viewport.classList.add("ready");
+        byId("image-status").hidden = true;
+        for (const button of [
+          reset,
+          fullscreenToggle,
+          pinToggle,
+          ...document.querySelectorAll(".place"),
+        ])
+          button.disabled = false;
+        fitOpening();
+        const index = pointFromURL();
+        if (index >= 0) focusPoint(index, false);
+      }
+      selectNote(pointFromURL());
+      photo.addEventListener("load", loaded);
+      photo.addEventListener("error", () => {
+        byId("image-status").textContent =
+          "사진을 불러오지 못했습니다. 원본 사진 링크에서 확인해 주세요.";
+      });
+      photo.src = currentObject.photo;
+      if (photo.complete) loaded();
+      window.addEventListener("hashchange", () => {
+        if (!ready) return;
+        const index = pointFromURL();
+        if (index >= 0) focusPoint(index);
+        else if (!location.hash) fit();
+      });
+      new ResizeObserver(() => {
+        if (!ready || !viewport.clientWidth || !viewport.clientHeight) return;
+        cancelMotion();
+        if (initialView) fitOpening();
+        else restoreFrame(currentFrame());
+      }).observe(viewport);
+    </script>
+  </body>
+</html>

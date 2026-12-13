@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0c1119" />
+    <title>창조의 기둥 입체 모형 · 집구석 천체망원경</title>
+    <meta
+      name="description"
+      content="NASA의 창조의 기둥 입체 모형을 돌려 보며 앞뒤로 겹쳐 있던 먼지 구름을 살펴보세요."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 42 42%22%3E%3Crect width=%2242%22 height=%2242%22 rx=%229%22 fill=%22%230c1119%22/%3E%3Cg fill=%22none%22 stroke=%22%23b1efd9%22 stroke-width=%222%22 transform=%22rotate(-34 21 21)%22%3E%3Ccircle cx=%2221%22 cy=%2221%22 r=%2212%22/%3E%3Cellipse cx=%2221%22 cy=%2221%22 rx=%2221%22 ry=%225%22/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="gallery.css" />
+  </head>
+  <body class="model-page">
+    <header class="gallery-bar"></header>
+    <main class="media-view">
+      <header class="view-heading">
+        <h1>창조의 기둥</h1>
+        <p class="meta">
+          <span class="kind">입체 모형</span><span>NASA · 단색 표면</span>
+        </p>
+        <div class="view-actions">
+          <button class="action primary" data-action="side">
+            <i data-icon="cube"></i>옆에서 보기
+          </button>
+          <a class="action" id="back-photo" href="index.html"
+            ><i data-icon="photo"></i>사진 보기</a
+          >
+        </div>
+      </header>
+      <figure class="board">
+        <div class="model-stage">
+          <canvas
+            id="scene"
+            tabindex="0"
+            role="img"
+            aria-label="창조의 기둥 입체 형상. 방향키로 회전, 더하기와 빼기로 확대와 축소, Home 키로 초기화."
+            aria-describedby="help model-note"
+            >브라우저의 캔버스 기능이 필요합니다. 아래 NASA 원본 링크에서도
+            모형을 확인할 수 있습니다.</canvas
+          >
+          <p class="message" id="failure" role="status">
+            모형을 불러오는 중입니다.
+          </p>
+          <output
+            id="view-status"
+            aria-live="polite"
+            aria-atomic="true"
+          ></output>
+        </div>
+        <div class="model-tools">
+          <div class="group" role="group" aria-label="모형 회전">
+            <button data-action="left" aria-label="왼쪽으로 회전">
+              <i data-icon="back"></i>
+            </button>
+            <button data-action="right" aria-label="오른쪽으로 회전">
+              <i data-icon="arrow"></i>
+            </button>
+            <button data-action="up" aria-label="위에서 보기">
+              <i data-icon="arrow"></i>
+            </button>
+            <button data-action="down" aria-label="아래에서 보기">
+              <i data-icon="arrow"></i>
+            </button>
+          </div>
+          <div class="group" role="group" aria-label="배율과 시점">
+            <button data-action="out" aria-label="축소">
+              <i data-icon="minus"></i>
+            </button>
+            <button data-action="in" aria-label="확대">
+              <i data-icon="plus"></i>
+            </button>
+            <button data-action="reset" id="model-reset">처음 시점</button>
+          </div>
+        </div>
+        <figcaption class="credit model-credit">
+          <span
+            >NASA’s Universe of Learning · Leah Hustak (STScI) · Ralf Crawford
+            (STScI)</span
+          >
+          <a
+            href="https://science.nasa.gov/asset/webb/pillars-of-creation-model-for-3d-printing/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >NASA 원본 모형 ↗</a
+          >
+        </figcaption>
+      </figure>
+      <aside class="side-content">
+        <section class="note">
+          <h2>기둥이 하나 더 보이나요?</h2>
+          <p>
+            ‘옆에서 보기’를 누르면 시선이 90° 돌아갑니다. 사진에서 가장 왼쪽에
+            있는 긴 기둥을 눈여겨보세요. 위아래로 이어져 보이던 두 구름 사이에
+            틈이 드러납니다.
+          </p>
+          <p class="guide" id="help">
+            모형을 끌거나 화살표 버튼으로 돌려 보세요. 키보드에서는 방향키로
+            회전하고 +와 −로 확대하거나 축소합니다. Home 키로 처음 시점으로
+            돌아옵니다.
+          </p>
+        </section>
+        <section class="story research">
+          <h2><i data-icon="book"></i>모형을 만든 방법</h2>
+          <p id="model-note">
+            연구진과 시각화 제작자는 관측을 토대로 사진에 담기지 않은 옆면과
+            뒷면을 재구성했습니다. 표면의 굴곡을 보기 쉽도록 한 가지 색으로 빛과
+            그림자를 표현했습니다.
+          </p>
+          <p>
+            브라우저에서 돌려볼 수 있게 원본 모형의 면 수를 줄였습니다. 작은
+            굴곡은 원본과 다를 수 있어 정밀 측정에는 적합하지 않습니다.
+          </p>
+          <div class="reference-links">
+            <a
+              href="https://science.nasa.gov/asset/hubble/the-pillars-of-creation-a-3d-multiwavelength-exploration/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >NASA 입체 시각화 영상 ↗</a
+            >
+            <a
+              href="https://arxiv.org/abs/1504.03323"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Mc Leod 외 · 2015 · 공개 논문 ↗</a
+            >
+          </div>
+        </section>
+        <a class="model-link" id="model-film" href="film.html"
+          ><i data-icon="play"></i>창조의 기둥 영상 보기<i data-icon="arrow"></i
+        ></a>
+      </aside>
+    </main>
+    <script src="objects.js"></script>
+    <script src="pillars-mesh.js"></script>
+    <script>
+      showHeader("index.html");
+      document.getElementById("back-photo").href = "index.html" + location.hash;
+      document.getElementById("model-film").href = "film.html" + location.hash;
+      (() => {
+        "use strict";
+        const canvas = document.getElementById("scene");
+        const ctx = canvas.getContext("2d");
+        const status = document.getElementById("view-status");
+        const failure = document.getElementById("failure");
+        const buttons = [...document.querySelectorAll("button[data-action]")];
+        if (
+          !ctx ||
+          typeof pillarMesh === "undefined" ||
+          !pillarMesh.positions.length ||
+          !pillarMesh.indices.length
+        ) {
+          failure.textContent =
+            "모형을 불러오지 못했습니다. NASA 원본 모형 링크에서 확인해 주세요.";
+          buttons.forEach((button) => {
+            button.disabled = true;
+          });
+          return;
+        }
+        failure.hidden = true;
+        const { positions, indices } = pillarMesh;
+        const initial = { yaw: 0, pitch: 0.12, zoom: 1 };
+        let { yaw, pitch, zoom } = initial;
+        let width = 0,
+          height = 0,
+          pending = false,
+          drag = null;
+        const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+        function announce() {
+          const angle = ((Math.round((yaw * 180) / Math.PI) % 360) + 360) % 360;
+          status.textContent = `회전 ${angle}° · 높이 ${Math.round((pitch * 180) / Math.PI)}° · ${Math.round(zoom * 100)}%`;
+          document.querySelector('[data-action="out"]').disabled = zoom <= 0.65;
+          document.querySelector('[data-action="in"]').disabled = zoom >= 1.8;
+        }
+        function render() {
+          pending = false;
+          const cy = Math.cos(yaw),
+            sy = Math.sin(yaw),
+            cp = Math.cos(pitch),
+            sp = Math.sin(pitch);
+          const scale = Math.min(width, height) * 0.445 * zoom;
+          const points = [];
+          for (let i = 0; i < positions.length; i += 3) {
+            const x = positions[i],
+              y = positions[i + 1],
+              z = positions[i + 2];
+            const horizontal = x * cy - y * sy,
+              depth = x * sy + y * cy;
+            points.push([horizontal, z * cp - depth * sp, depth * cp + z * sp]);
+          }
+          const faces = [];
+          for (let i = 0; i < indices.length; i += 3) {
+            const a = points[indices[i]],
+              b = points[indices[i + 1]],
+              c = points[indices[i + 2]];
+            const u = b.map((v, j) => v - a[j]),
+              v = c.map((n, j) => n - a[j]);
+            let nx = u[1] * v[2] - u[2] * v[1],
+              ny = u[2] * v[0] - u[0] * v[2],
+              nz = u[0] * v[1] - u[1] * v[0];
+            const length = Math.hypot(nx, ny, nz);
+            if (length < 1e-10) continue;
+            const facing = nz < 0 ? -1 : 1;
+            nx *= facing / length;
+            ny *= facing / length;
+            nz *= facing / length;
+            const light =
+              0.22 + 0.78 * Math.max(0, -nx * 0.36 + ny * 0.48 + nz * 0.8);
+            faces.push({ a, b, c, depth: (a[2] + b[2] + c[2]) / 3, light });
+          }
+          faces.sort((a, b) => a.depth - b.depth);
+          ctx.fillStyle = "#080e16";
+          ctx.fillRect(0, 0, width, height);
+          ctx.lineJoin = "round";
+          ctx.lineWidth = 0.45;
+          for (const face of faces) {
+            ctx.beginPath();
+            [face.a, face.b, face.c].forEach((point, i) => {
+              const x = width / 2 + point[0] * scale,
+                y = height / 2 - point[1] * scale;
+              if (i === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            });
+            ctx.closePath();
+            ctx.fillStyle = `rgb(${Math.round(224 * face.light)},${Math.round(211 * face.light)},${Math.round(186 * face.light)})`;
+            ctx.strokeStyle = ctx.fillStyle;
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+        function requestRender() {
+          if (pending) return;
+          pending = true;
+          requestAnimationFrame(render);
+        }
+        function action(name) {
+          const actions = {
+            left: () => {
+              yaw -= 0.18;
+            },
+            right: () => {
+              yaw += 0.18;
+            },
+            up: () => {
+              pitch += 0.12;
+            },
+            down: () => {
+              pitch -= 0.12;
+            },
+            in: () => {
+              zoom += 0.1;
+            },
+            out: () => {
+              zoom -= 0.1;
+            },
+            reset: () => {
+              ({ yaw, pitch, zoom } = initial);
+            },
+            side: () => {
+              yaw = Math.PI / 2;
+              pitch = 0.12;
+              zoom = 1;
+            },
+          };
+          actions[name]();
+          pitch = clamp(pitch, -1.25, 1.25);
+          zoom = clamp(zoom, 0.65, 1.8);
+          announce();
+          requestRender();
+        }
+        buttons.forEach((button) =>
+          button.addEventListener("click", () => action(button.dataset.action)),
+        );
+        canvas.addEventListener("keydown", (event) => {
+          const keys = {
+            ArrowLeft: "left",
+            ArrowRight: "right",
+            ArrowUp: "up",
+            ArrowDown: "down",
+            "+": "in",
+            "=": "in",
+            "-": "out",
+            Home: "reset",
+          };
+          if (Object.hasOwn(keys, event.key)) {
+            event.preventDefault();
+            action(keys[event.key]);
+          }
+        });
+        canvas.addEventListener("pointerdown", (event) => {
+          if (drag || !event.isPrimary || event.button !== 0) return;
+          drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+          canvas.setPointerCapture(event.pointerId);
+          canvas.focus({ preventScroll: true });
+        });
+        canvas.addEventListener("pointermove", (event) => {
+          if (!drag || drag.id !== event.pointerId) return;
+          yaw += (event.clientX - drag.x) * 0.008;
+          pitch = clamp(pitch + (event.clientY - drag.y) * 0.008, -1.25, 1.25);
+          drag.x = event.clientX;
+          drag.y = event.clientY;
+          requestRender();
+        });
+        function stopDrag(event) {
+          if (drag && event.pointerId === drag.id) {
+            drag = null;
+            announce();
+          }
+        }
+        canvas.addEventListener("pointerup", stopDrag);
+        canvas.addEventListener("pointercancel", stopDrag);
+        canvas.addEventListener("lostpointercapture", stopDrag);
+        new ResizeObserver(() => {
+          const bounds = canvas.getBoundingClientRect(),
+            dpr = Math.min(devicePixelRatio || 1, 2);
+          width = bounds.width;
+          height = bounds.height;
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          requestRender();
+        }).observe(canvas);
+        announce();
+        requestRender();
+      })();
+    </script>
+  </body>
+</html>
