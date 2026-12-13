@@ -73,6 +73,7 @@
         </section>
         <section class="chapters" id="chapters" aria-labelledby="chapter-label">
           <h2 id="chapter-label">장면 골라 보기</h2>
+          <p class="chapter-guide">미리보기를 누르면 그 장면부터 재생됩니다.</p>
           <div id="chapter-list"></div>
         </section>
         <a class="next-object"
@@ -116,7 +117,9 @@
           .append(externalLink(...film.extra));
       video.setAttribute("aria-label", film.title);
       video.poster = film.poster;
+      let userRequestedPlayback = false;
       async function play(seconds) {
+        userRequestedPlayback = true;
         try {
           if (seconds !== undefined) video.currentTime = seconds;
           await video.play();
@@ -126,15 +129,18 @@
               "재생할 수 없습니다. 원본 영상 링크에서 감상해 주세요.";
         }
       }
-      for (const [time, name] of film.chapters) {
+      for (const [index, [time, name]] of film.chapters.entries()) {
         const button = document.createElement("button");
+        button.type = "button";
         button.className = "chapter";
         button.innerHTML =
           '<span class="time">' +
           clockLabel(time) +
-          "</span><span></span>" +
-          icon("play");
+          '</span><span class="chapter-name"></span>' +
+          icon("play") +
+          '<span class="chapter-state" aria-hidden="true">현재 구간</span>';
         button.querySelector("span:nth-child(2)").textContent = name;
+        button.append(previewTile(currentKey, index + 1));
         button.addEventListener("click", () => {
           if (video.getBoundingClientRect().top < 0)
             video.scrollIntoView({ block: "start", behavior: "instant" });
@@ -157,6 +163,37 @@
       }
       video.addEventListener("timeupdate", syncChapter);
       video.addEventListener("seeked", syncChapter);
+      video.addEventListener(
+        "loadedmetadata",
+        () => {
+          const captions = video.addTextTrack("captions", "장면 안내", "ko");
+          for (const [time, name] of film.chapters) {
+            captions.addCue(
+              new VTTCue(time, Math.min(time + 4, video.duration), name),
+            );
+          }
+          captions.mode = "showing";
+          if (hasOpeningScene && !userRequestedPlayback && video.paused) {
+            // Some media engines complete their initial seek at zero as decoding starts.
+            video.addEventListener(
+              "seeked",
+              () => {
+                if (
+                  !userRequestedPlayback &&
+                  video.paused &&
+                  video.currentTime < 0.25
+                )
+                  video.currentTime = openingTime;
+              },
+              { once: true },
+            );
+            video.currentTime = openingTime;
+            message.textContent =
+              "사진에서 살펴본 곳과 이어지는 장면입니다. 재생을 눌러 보세요.";
+          }
+        },
+        { once: true },
+      );
       video.addEventListener("error", () => {
         playButton.hidden = true;
         message.textContent =
@@ -175,6 +212,14 @@
         play();
         video.focus({ preventScroll: true });
       });
+      const point = /^#point-([1-9]\d*)$/.exec(location.hash);
+      const openingTime = point && film.pointChapters[Number(point[1]) - 1];
+      const hasOpeningScene = film.chapters.some(
+        ([start]) => start === openingTime,
+      );
+      if (hasOpeningScene) {
+        video.removeAttribute("poster");
+      }
       video.src = film.src;
       fullscreen.hidden =
         !video.requestFullscreen && !video.webkitEnterFullscreen;

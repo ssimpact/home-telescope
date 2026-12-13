@@ -49,6 +49,9 @@
         </div>
       </header>
       <figure class="board">
+        <p class="photo-prompt" id="photo-prompt">
+          사진 속 숫자를 누르면 그곳이 커지고 해설이 열립니다.
+        </p>
         <div class="stage">
           <div
             id="viewport"
@@ -90,6 +93,7 @@
           </div>
         </div>
         <figcaption class="credit photo-credit">
+          <span class="observation-method" id="observation-method"></span>
           <span id="photo-credit"></span>
           <span class="rights"
             ><a id="original-photo" target="_blank" rel="noopener noreferrer"
@@ -132,6 +136,7 @@
         </section>
         <details class="observations">
           <summary>사진 출처와 관측 정보</summary>
+          <p class="compact-method" id="compact-method"></p>
           <div id="reading-list" class="reference-links"></div>
           <div id="observers"></div>
           <p>
@@ -222,6 +227,8 @@
       photo.fetchPriority = "high";
       viewport.prepend(photo);
       writeCredit(byId("photo-credit"), currentObject.credit);
+      byId("observation-method").textContent = currentObject.observation;
+      byId("compact-method").textContent = currentObject.observation;
       for (const names of currentObject.observers || []) {
         const p = document.createElement("p");
         p.textContent = names;
@@ -339,7 +346,7 @@
           h / photo.naturalHeight,
         );
         const zoom =
-          compact.matches || immersiveState
+          compact.matches || immersiveState || h < 280
             ? 1
             : Math.min(1.45, cover / contain);
         const y = currentKey === "pillars" ? 0.5 - 0.28 * (1 - 1 / zoom) : 0.5;
@@ -376,6 +383,7 @@
       function leaveImmersive() {
         if (!immersiveState) return;
         const saved = immersiveState;
+        const frame = currentFrame();
         immersiveState = null;
         nativeFullscreen = false;
         observatory.classList.remove("immersive");
@@ -390,7 +398,7 @@
           element.inert = wasInert;
         document.body.style.cssText = saved.bodyStyle;
         document.documentElement.style.overflow = saved.rootOverflow;
-        restoreFrame(saved.frame);
+        restoreFrame(frame);
         if (initialView) fitOpening();
         window.scrollTo(saved.scrollX, saved.scrollY);
         saved.focus.focus({ preventScroll: true });
@@ -519,8 +527,16 @@
         if (!match || Number(match[1]) > points.length) return -1;
         return Number(match[1]) - 1;
       }
+      function updatePhotoPrompt() {
+        byId("photo-prompt").textContent = !pinsVisible
+          ? "‘관찰 지점’을 켜면 사진에 숫자가 나타납니다."
+          : selected >= 0
+            ? "사진을 끌어 주변을 둘러보거나 다른 숫자를 눌러 보세요."
+            : "사진 속 숫자를 누르면 그곳이 커지고 해설이 열립니다.";
+      }
       function selectNote(index) {
         selected = index;
+        updatePhotoPrompt();
         for (const control of document.querySelectorAll("[data-point]"))
           control.setAttribute(
             "aria-pressed",
@@ -586,6 +602,7 @@
       }
       pinToggle.addEventListener("click", () => {
         pinsVisible = !pinsVisible;
+        updatePhotoPrompt();
         pinToggle.setAttribute("aria-pressed", String(pinsVisible));
         pinToggle.title = pinsVisible ? "관찰 지점 숨기기" : "관찰 지점 표시";
         pinToggle.querySelector("svg").outerHTML = icon(

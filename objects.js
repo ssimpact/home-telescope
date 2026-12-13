@@ -13,6 +13,9 @@ const objects = {
       ["ESA/Hubble", "https://esahubble.org/"],
       " and the Hubble Heritage Team",
     ],
+    observation:
+      "허블이 가시광으로 본 독수리성운입니다. 짙은 먼지가 뒤쪽 별빛을 가립니다.",
+    guidePoint: 1,
     introTitle: "기둥의 끝은 왜 밝을까요?",
     intro:
       "성운은 우주에 떠 있는 가스와 먼지 구름입니다. 가장 높은 기둥의 금빛 테두리에서 시작해 별빛을 가리는 어두운 안쪽까지 내려가 보세요.",
@@ -76,6 +79,7 @@ const objects = {
         "지상 관측 이미지 · ESO",
         "https://www.eso.org/public/images/eso0926a/",
       ],
+      pointChapters: [44, 44, 44],
       chapters: [
         [13, "은하수의 짙은 먼지 띠"],
         [28, "붉게 빛나는 독수리성운"],
@@ -90,6 +94,9 @@ const objects = {
     alt: "푸르고 둥근 기체 껍질 안에서 밝은 별이 빛나고 주변을 황금빛 가스와 먼지가 감싸는 성운",
     photoPage: "https://esahubble.org/images/heic1608a/",
     credit: ["NASA, ESA, Hubble Heritage Team"],
+    observation:
+      "허블이 산소·수소·황 가스에서 나오는 빛을 각각 관측해 색으로 합친 사진입니다.",
+    guidePoint: 1,
     introTitle: "거품을 만든 별은 어디 있을까요?",
     intro:
       "별에서 쏟아져 나온 입자들이 주변 가스를 밀어내며 거품을 키웁니다. 둥근 윤곽의 한가운데와 왼쪽의 밝은 별을 번갈아 보세요.",
@@ -132,6 +139,7 @@ const objects = {
       originalMusic: "Johan B. Monell",
       description:
         "허블이 촬영한 거품성운의 표면을 따라갑니다. 얇은 막처럼 보이는 가스 껍질과 별 가까이의 조밀한 가스 덩어리를 큰 화면에서 살펴보세요.",
+      pointChapters: [39, 11],
       chapters: [
         [11, "거품의 희미한 오른쪽 가장자리"],
         [25, "금빛으로 빛나는 가스 덩어리"],
@@ -151,6 +159,9 @@ const objects = {
       ["ESA", "https://www.esa.int/"],
       ", and The Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration",
     ],
+    observation:
+      "허블의 가시광·적외선과 수소 방출선 관측을 합쳤습니다. 일부 영역에는 지상 망원경 자료도 쓰였습니다.",
+    guidePoint: 2,
     introTitle: "나선팔에 흩어진 분홍빛은 뭘까요?",
     intro:
       "수많은 별과 가스, 먼지가 중력으로 묶여 은하를 이룹니다. 지구에서 거의 정면으로 보이는 유령은하의 밝은 중심부터 푸른 나선팔 끝까지 따라가 보세요.",
@@ -198,6 +209,7 @@ const objects = {
       ],
       description:
         "M74의 관측 사진 위를 천천히 이동하는 영상입니다. 푸른 나선팔과 분홍색 가스 구름이 밝은 은하 중심에서 얼마나 멀리까지 이어지는지 살펴보세요.",
+      pointChapters: [15, 23],
       chapters: [
         [7, "밝은 중심을 휘감는 나선팔"],
         [15, "별빛을 가로지르는 먼지 띠"],
@@ -218,6 +230,9 @@ const objects = {
       "원 관측팀 · Antonella Nota (ESA/STScI), Elena Sabbi (STScI), Eva Grebel and Peter Zeidler (Astronomisches Rechen-Institut Heidelberg), Monica Tosi (INAF, Osservatorio Astronomico di Bologna), Alceste Bonanos (National Observatory of Athens, Astronomical Institute), Carol Christian (STScI/AURA) and Selma de Mink (University of Amsterdam).",
       "후속 관측팀 · Zoltan Levay (STScI), Max Mutchler, Jennifer Mack, Lisa Frattare, Shelly Meyett, Mario Livio, Carol Christian (STScI/AURA), and Keith Noll (NASA/GSFC).",
     ],
+    observation:
+      "성단 중심은 가시광과 근적외선을 합쳐 먼지 속 별까지 보여줍니다. 주변 구름은 가시광으로 본 모습입니다.",
+    guidePoint: 1,
     introTitle: "별이 가장 빽빽한 곳은 어디일까요?",
     intro:
       "웨스터룬드 2는 약 3천 개의 젊은 별이 모인 산개성단입니다. 푸른 구름에서 오른쪽으로 시선을 옮기면 별과 별 사이의 틈이 점점 좁아집니다.",
@@ -259,6 +274,7 @@ const objects = {
       originalMusic: "Johan Back Monell",
       description:
         "허블의 관측 사진을 따라 시야가 움직입니다. 별들이 모인 밝은 영역과 그 주위를 둘러싼 가스·먼지 구름의 무늬를 가까이서 볼 수 있습니다.",
+      pointChapters: [28, 44],
       chapters: [
         [13, "푸른 구름 너머의 별빛"],
         [28, "밝은 별들이 모인 성단과 먼지 기둥"],
@@ -292,6 +308,17 @@ function writeCredit(element, parts) {
       Array.isArray(part) ? externalLink(...part) : part,
     ),
   );
+}
+
+// Rows follow the four objects in the preview sheet. Column zero is the photo.
+function previewTile(key, column) {
+  const row = ["pillars", "bubble", "m74", "westerlund2"].indexOf(key);
+  const preview = document.createElement("span");
+  preview.className = "preview-tile";
+  preview.setAttribute("aria-hidden", "true");
+  preview.style.backgroundPosition =
+    (column * 100) / 3 + "% " + (row * 100) / 3 + "%";
+  return preview;
 }
 
 function clockLabel(seconds) {
@@ -371,46 +398,102 @@ function showHeader(page) {
   }
 }
 
+const groupGuides = {
+  성운: {
+    title: "별빛이 깎은 기둥과 별바람이 부풀린 거품",
+    intro:
+      "성운은 별 사이에 놓인 가스와 먼지 구름입니다. 창조의 기둥에서는 빛나는 가장자리를, 거품성운에서는 별을 둘러싼 둥근 껍질을 따라 보세요.",
+  },
+  은하: {
+    title: "나선팔을 따라 별이 태어나는 곳으로",
+    intro:
+      "은하에는 별과 가스, 먼지가 중력으로 모여 있습니다. 거의 정면으로 보이는 M74에서는 어두운 먼지 띠 곁에 젊은 별들이 밝힌 분홍빛 수소 구름이 흩어져 있습니다.",
+  },
+  성단: {
+    title: "먼지 사이로 드러나는 어린 별들의 무리",
+    intro:
+      "웨스터룬드 2는 우리 은하 안에 있는 젊은 성단입니다. 별이 빽빽한 중심에서 바깥쪽 구름으로 시선을 옮기며 별 사이의 간격을 비교해 보세요.",
+  },
+};
+function guideObject(key, object) {
+  const card = document.createElement("article");
+  card.className = "guide-object";
+  const point = object.guidePoint;
+  const photo = document.createElement("a");
+  photo.className = "guide-photo";
+  photo.href = objectPage("index.html", key) + "#point-" + point;
+  const subject = document.createElement("span");
+  subject.className = "guide-subject";
+  const name = document.createElement("strong");
+  name.textContent = object.name;
+  const question = document.createElement("span");
+  question.textContent = object.introTitle;
+  subject.append(name, question);
+  photo.append(previewTile(key, 0), subject);
+  photo.insertAdjacentHTML("beforeend", icon("right"));
+  const film = document.createElement("a");
+  film.className = "guide-film";
+  film.href = objectPage("film.html", key);
+  film.innerHTML =
+    icon("play") + "영상 보기 · " + clockLabel(object.film.seconds);
+  film.setAttribute("aria-label", object.name + " " + film.textContent);
+  const credit = document.createElement("p");
+  credit.className = "guide-credit credit";
+  writeCredit(credit, object.credit);
+  credit.append(" · ", externalLink("사진 원본", object.photoPage));
+  card.append(photo, film, credit);
+  return card;
+}
+
 function setupGuide(open) {
-  const types = {
-    성운: "가스와 먼지가 모인 거대한 구름입니다. 별빛과 별바람이 구름의 모양을 어떻게 바꾸는지 비교해 보세요.",
-    은하: "수많은 별과 가스, 먼지가 중력으로 묶인 거대한 무리입니다. 은하 안에는 성운과 성단도 있습니다.",
-    성단: "여러 별이 가까이 모인 무리입니다. 젊은 성단에서는 별들이 태어난 가스 구름도 함께 볼 수 있습니다.",
-  };
   const guide = document.createElement("dialog");
   guide.className = "guide-dialog";
   guide.setAttribute("aria-labelledby", "guide-title");
   guide.innerHTML =
-    '<div class="guide-heading"><h2 id="guide-title">천체 가이드</h2><button aria-label="가이드 닫기" autofocus>' +
+    '<header class="guide-heading"><h2 id="guide-title">천체 가이드</h2><button aria-label="가이드 닫기" autofocus>' +
     icon("close") +
-    "</button></div><p>궁금한 질문을 고르면 해당 천체의 사진이 열립니다.</p>";
-  for (const [group, description] of Object.entries(types)) {
-    const section = document.createElement("section");
+    '</button></header><fieldset class="group-picker"><legend class="visually-hidden">천체 종류</legend></fieldset><section class="guide-panel"></section>';
+  const picker = guide.querySelector("fieldset");
+  const panel = guide.querySelector(".guide-panel");
+  const license = document.createElement("p");
+  license.className = "guide-license";
+  license.append(
+    "미리보기는 원본 사진의 일부입니다. ",
+    externalLink("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+  );
+  guide.append(license);
+  function showGroup(group) {
+    const { title, intro } = groupGuides[group];
     const heading = document.createElement("h3");
-    heading.textContent = group;
+    heading.textContent = title;
     const summary = document.createElement("p");
-    summary.textContent = description;
-    section.append(heading, summary);
+    summary.textContent = intro;
+    const cards = document.createElement("div");
+    cards.className = "guide-objects";
     for (const [key, object] of Object.entries(objects)) {
-      if (object.group !== group) continue;
-      const link = document.createElement("a");
-      link.href = objectPage("index.html", key);
-      const label = document.createElement("strong");
-      label.textContent = object.name;
-      const question = document.createElement("span");
-      question.textContent = object.introTitle;
-      link.append(label, question);
-      link.insertAdjacentHTML("beforeend", icon("right"));
-      section.append(link);
+      if (object.group === group) cards.append(guideObject(key, object));
     }
-    guide.append(section);
+    panel.replaceChildren(heading, summary, cards);
+  }
+  for (const group of Object.keys(groupGuides)) {
+    const label = document.createElement("label");
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "guide-group";
+    radio.value = group;
+    radio.checked = currentObject.group === group;
+    radio.addEventListener("change", () => showGroup(group));
+    label.append(radio, group);
+    picker.append(label);
   }
   document.body.append(guide);
   open.addEventListener("click", () => {
+    showGroup(picker.querySelector(":checked").value);
     guide.showModal();
     guide.scrollTop = 0;
   });
   guide.querySelector("button").addEventListener("click", () => guide.close());
+  guide.addEventListener("close", () => open.focus({ preventScroll: true }));
   guide.addEventListener("click", (event) => {
     if (event.target !== guide) return;
     const rect = guide.getBoundingClientRect();
